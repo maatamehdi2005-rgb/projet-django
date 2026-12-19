@@ -8,9 +8,9 @@
 <div class="space-y-8">
 
     <!-- Active Dataset reminder badge -->
-    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-4">
+    <div class="bg-white rounded-lg p-4 border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
+            <div class="w-10 h-10 rounded-md bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
                 $\bar{x}$
             </div>
             <div>
@@ -35,7 +35,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
         <!-- 1. MOYENNE ARITHMÉTIQUE -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between overflow-hidden">
+        <div class="bg-white rounded-lg border border-slate-200/80 shadow-xs flex flex-col justify-between overflow-hidden">
             <div class="p-6 space-y-4">
                 <!-- Header Card -->
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -43,13 +43,13 @@
                         <span class="text-xs font-semibold text-brand-600 uppercase tracking-wider">Indicateur 1</span>
                         <h4 class="text-base font-bold text-slate-900">{{ ct.mean.name }}</h4>
                     </div>
-                    <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center font-bold text-sm">
+                    <div class="w-9 h-9 rounded-md bg-brand-50 text-brand-700 flex items-center justify-center font-bold text-sm">
                         ${{ ct.mean.symbol }}$
                     </div>
                 </div>
 
                 <!-- Résultat Numérique -->
-                <div class="p-4 bg-brand-50/60 rounded-xl border border-brand-100 text-center">
+                <div class="p-4 bg-brand-50/60 rounded-md border border-brand-100 text-center">
                     <span class="text-xs text-brand-800 font-medium block mb-1">Résultat numérique :</span>
                     <span class="text-3xl font-black text-brand-700 font-mono tracking-tight">{{ ct.mean.value_formatted }}</span>
                 </div>
@@ -57,7 +57,7 @@
                 <!-- Formule Mathématique -->
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Formule mathématique :</h5>
-                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/60 text-center text-sm font-serif">
+                    <div class="bg-slate-50 p-3 rounded-md border border-slate-200/60 text-center text-sm font-serif">
                         $${{ ct.mean.formula_latex }}$$
                     </div>
                 </div>
@@ -65,7 +65,7 @@
                 <!-- Application avec les données réelles -->
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Application aux données réelles :</h5>
-                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/60 text-xs font-mono text-slate-800 overflow-x-auto text-center">
+                    <div class="bg-slate-50 p-3 rounded-md border border-slate-200/60 text-xs font-mono text-slate-800 overflow-x-auto text-center">
                         $${{ ct.mean.formula_applied }}$$
                     </div>
                 </div>
@@ -73,7 +73,7 @@
                 <!-- Étapes Détaillées du calcul -->
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Étapes de calcul :</h5>
-                    <ul class="space-y-1.5 text-xs text-slate-600 bg-slate-50/50 p-3 rounded-xl border border-slate-100">
+                    <ul class="space-y-1.5 text-xs text-slate-600 bg-slate-50/50 p-3 rounded-md border border-slate-100">
                         {% for step in ct.mean.steps %}
                         <li class="flex items-start gap-1.5">
                             <span class="text-brand-500 font-bold">•</span>
@@ -84,7 +84,7 @@
                 </div>
 
                 <!-- Explication simple -->
-                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/60 text-xs text-slate-600 leading-relaxed">
+                <div class="p-3 bg-slate-50 rounded-md border border-slate-200/60 text-xs text-slate-600 leading-relaxed">
                     <span class="font-bold text-slate-800 block mb-1">Quand l'utiliser & Interprétation :</span>
                     {{ ct.mean.explanation }}
                 </div>
@@ -92,7 +92,7 @@
         </div>
 
         <!-- 2. MÉDIANE -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between overflow-hidden">
+        <div class="bg-white rounded-lg border border-slate-200/80 shadow-xs flex flex-col justify-between overflow-hidden">
             <div class="p-6 space-y-4">
                 <!-- Header Card -->
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -100,13 +100,13 @@
                         <span class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Indicateur 2</span>
                         <h4 class="text-base font-bold text-slate-900">{{ ct.median.name }}</h4>
                     </div>
-                    <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-sm">
+                    <div class="w-9 h-9 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-sm">
                         ${{ ct.median.symbol }}$
                     </div>
                 </div>
 
                 <!-- Résultat Numérique -->
-                <div class="p-4 bg-emerald-50/60 rounded-xl border border-emerald-100 text-center">
+                <div class="p-4 bg-emerald-50/60 rounded-md border border-emerald-100 text-center">
                     <span class="text-xs text-emerald-800 font-medium block mb-1">Résultat numérique :</span>
                     <span class="text-3xl font-black text-emerald-700 font-mono tracking-tight">{{ ct.median.value_formatted }}</span>
                 </div>
@@ -114,7 +114,7 @@
                 <!-- Formule Mathématique -->
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Formule mathématique :</h5>
-                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/60 text-center text-xs font-serif overflow-x-auto">
+                    <div class="bg-slate-50 p-3 rounded-md border border-slate-200/60 text-center text-xs font-serif overflow-x-auto">
                         $${{ ct.median.formula_latex }}$$
                     </div>
                 </div>
@@ -122,7 +122,7 @@
                 <!-- Application avec les données réelles -->
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Application aux données réelles :</h5>
-                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/60 text-xs font-mono text-slate-800 overflow-x-auto text-center">
+                    <div class="bg-slate-50 p-3 rounded-md border border-slate-200/60 text-xs font-mono text-slate-800 overflow-x-auto text-center">
                         $${{ ct.median.formula_applied }}$$
                     </div>
                     <p class="text-[11px] text-slate-400 mt-1 text-center">Série triée : [{{ ct.median.sorted_preview }}]</p>
@@ -131,7 +131,7 @@
                 <!-- Étapes Détaillées du calcul -->
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Étapes de calcul :</h5>
-                    <ul class="space-y-1.5 text-xs text-slate-600 bg-slate-50/50 p-3 rounded-xl border border-slate-100">
+                    <ul class="space-y-1.5 text-xs text-slate-600 bg-slate-50/50 p-3 rounded-md border border-slate-100">
                         {% for step in ct.median.steps %}
                         <li class="flex items-start gap-1.5">
                             <span class="text-emerald-500 font-bold">•</span>
@@ -142,7 +142,7 @@
                 </div>
 
                 <!-- Explication simple -->
-                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/60 text-xs text-slate-600 leading-relaxed">
+                <div class="p-3 bg-slate-50 rounded-md border border-slate-200/60 text-xs text-slate-600 leading-relaxed">
                     <span class="font-bold text-slate-800 block mb-1">Quand l'utiliser & Interprétation :</span>
                     {{ ct.median.explanation }}
                 </div>
@@ -150,7 +150,7 @@
         </div>
 
         <!-- 3. MODE -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between overflow-hidden">
+        <div class="bg-white rounded-lg border border-slate-200/80 shadow-xs flex flex-col justify-between overflow-hidden">
             <div class="p-6 space-y-4">
                 <!-- Header Card -->
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -158,13 +158,13 @@
                         <span class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Indicateur 3</span>
                         <h4 class="text-base font-bold text-slate-900">{{ ct.mode.name }}</h4>
                     </div>
-                    <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-sm">
+                    <div class="w-9 h-9 rounded-md bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-sm">
                         ${{ ct.mode.symbol }}$
                     </div>
                 </div>
 
                 <!-- Résultat Numérique -->
-                <div class="p-4 bg-amber-50/60 rounded-xl border border-amber-100 text-center">
+                <div class="p-4 bg-amber-50/60 rounded-md border border-amber-100 text-center">
                     <span class="text-xs text-amber-800 font-medium block mb-1">Type : {{ ct.mode.mode_type }}</span>
                     <span class="text-3xl font-black text-amber-700 font-mono tracking-tight">{{ ct.mode.value_formatted }}</span>
                 </div>
@@ -172,7 +172,7 @@
                 <!-- Formule Mathématique -->
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Formule mathématique :</h5>
-                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/60 text-center text-xs font-serif overflow-x-auto">
+                    <div class="bg-slate-50 p-3 rounded-md border border-slate-200/60 text-center text-xs font-serif overflow-x-auto">
                         $${{ ct.mode.formula_latex }}$$
                     </div>
                 </div>
@@ -180,7 +180,7 @@
                 <!-- Tableau des effectifs -->
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Tableau des effectifs fréquents :</h5>
-                    <div class="border border-slate-200 rounded-xl overflow-hidden text-xs">
+                    <div class="border border-slate-200 rounded-md overflow-hidden text-xs">
                         <table class="w-full text-left">
                             <thead class="bg-slate-100 text-slate-600">
                                 <tr>
@@ -192,7 +192,7 @@
                             <tbody>
                                 {% for item in ct.mode.freq_table %}
                                 <tr class="border-t border-slate-100 {% if item.is_mode %}bg-amber-50 font-semibold text-amber-900{% endif %}">
-                                    <td class="p-2 font-mono">{{ item.val }} {% if item.is_mode %}⭐{% endif %}</td>
+                                    <td class="p-2 font-mono">{{ item.val }} {% if item.is_mode %}{% endif %}</td>
                                     <td class="p-2">{{ item.freq }} fois</td>
                                     <td class="p-2 text-slate-500">{{ item.percent }}</td>
                                 </tr>
@@ -205,7 +205,7 @@
                 <!-- Étapes Détaillées du calcul -->
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Étapes de calcul :</h5>
-                    <ul class="space-y-1.5 text-xs text-slate-600 bg-slate-50/50 p-3 rounded-xl border border-slate-100">
+                    <ul class="space-y-1.5 text-xs text-slate-600 bg-slate-50/50 p-3 rounded-md border border-slate-100">
                         {% for step in ct.mode.steps %}
                         <li class="flex items-start gap-1.5">
                             <span class="text-amber-500 font-bold">•</span>
@@ -216,7 +216,7 @@
                 </div>
 
                 <!-- Explication simple -->
-                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/60 text-xs text-slate-600 leading-relaxed">
+                <div class="p-3 bg-slate-50 rounded-md border border-slate-200/60 text-xs text-slate-600 leading-relaxed">
                     <span class="font-bold text-slate-800 block mb-1">Quand l'utiliser & Interprétation :</span>
                     {{ ct.mode.explanation }}
                 </div>
@@ -230,9 +230,9 @@
     <!-- ============================================================== -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <!-- Diagnostic d'asymétrie -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+        <div class="bg-white rounded-lg p-6 border border-slate-200/80 shadow-xs space-y-4">
             <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Synthèse Comparative : Moyenne vs Médiane</h4>
-            <div class="p-4 bg-indigo-50/70 border border-indigo-100 rounded-xl text-xs text-indigo-950 leading-relaxed">
+            <div class="p-4 bg-indigo-50/70 border border-indigo-100 rounded-md text-xs text-indigo-950 leading-relaxed">
                 <span class="font-bold block mb-1">Diagnostic de forme :</span>
                 {{ ct.symmetry }}
             </div>
@@ -258,9 +258,9 @@
         </div>
 
         <!-- Matplotlib Chart -->
-        <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+        <div class="lg:col-span-2 bg-white rounded-lg p-6 border border-slate-200/80 shadow-xs">
             <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">Graphique : Histogramme & Droites de repère</h4>
-            <div class="bg-slate-50 rounded-xl p-2 flex items-center justify-center border border-slate-100">
+            <div class="bg-slate-50 rounded-md p-2 flex items-center justify-center border border-slate-100">
                 {% if chart_ct %}
                 <img src="{{ chart_ct }}" alt="Graphique des Tendances Centrales" class="max-w-full h-auto rounded-lg">
                 {% endif %}

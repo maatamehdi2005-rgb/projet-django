@@ -1,0 +1,49 @@
+{% extends "stat_app/base.html" %}
+{% block title %}Historique{% endblock %}
+{% block page_title %}Historique{% endblock %}
+{% block page_subtitle %}Vos jeux de donnees et vos dernieres analyses{% endblock %}
+
+{% block content %}
+<div class="grid lg:grid-cols-2 gap-6">
+    <section class="bg-white border border-slate-200 rounded-md p-5">
+        <h3 class="text-sm font-semibold text-slate-900 mb-3">Mes jeux de donnees</h3>
+        <table class="w-full text-xs">
+            <thead class="text-left text-slate-500 border-b border-slate-200">
+                <tr><th class="py-2">Nom</th><th>Colonnes</th><th>Valeurs</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+            {% for ds in datasets %}
+                <tr class="border-b border-slate-100">
+                    <td class="py-2">{{ ds.name }}{% if ds.is_active %} <span class="text-indigo-600">(actif)</span>{% endif %}</td>
+                    <td>{% for c in ds.columns.all %}{{ c.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+                    <td>{{ ds.values|length }}</td>
+                    <td class="text-slate-500">{{ ds.created_at|date:"d/m/Y H:i" }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="4" class="py-3 text-slate-500">Aucun jeu de donnees.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="bg-white border border-slate-200 rounded-md p-5">
+        <h3 class="text-sm font-semibold text-slate-900 mb-3">Dernieres analyses</h3>
+        <table class="w-full text-xs">
+            <thead class="text-left text-slate-500 border-b border-slate-200">
+                <tr><th class="py-2">Outil</th><th>Jeu de donnees</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+            {% for a in analyses %}
+                <tr class="border-b border-slate-100">
+                    <td class="py-2">{{ a.tool }}</td>
+                    <td>{{ a.dataset|default:"-" }}</td>
+                    <td class="text-slate-500">{{ a.created_at|date:"d/m/Y H:i" }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="3" class="py-3 text-slate-500">Aucune analyse pour le moment.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</div>
+{% endblock %}

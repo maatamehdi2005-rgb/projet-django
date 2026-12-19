@@ -8,9 +8,9 @@
 <div class="space-y-8">
 
     <!-- Active Dataset reminder badge -->
-    <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-4">
+    <div class="bg-white rounded-lg p-4 border border-slate-200/80 shadow-xs flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+            <div class="w-10 h-10 rounded-md bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
                 $s$
             </div>
             <div>
@@ -35,19 +35,19 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
         <!-- 1. ÉTENDUE -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between overflow-hidden">
+        <div class="bg-white rounded-lg border border-slate-200/80 shadow-xs flex flex-col justify-between overflow-hidden">
             <div class="p-6 space-y-4">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div>
                         <span class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Dispersion 1</span>
                         <h4 class="text-base font-bold text-slate-900">{{ var.range.name }}</h4>
                     </div>
-                    <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-sm">
+                    <div class="w-9 h-9 rounded-md bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-sm">
                         ${{ var.range.symbol }}$
                     </div>
                 </div>
 
-                <div class="p-4 bg-amber-50/60 rounded-xl border border-amber-100 text-center">
+                <div class="p-4 bg-amber-50/60 rounded-md border border-amber-100 text-center">
                     <span class="text-xs text-amber-800 font-medium block mb-1">Amplitude totale :</span>
                     <span class="text-3xl font-black text-amber-700 font-mono tracking-tight">{{ var.range.value_formatted }}</span>
                     <span class="text-xs text-slate-500 block mt-1">x_min = {{ var.range.min_val }} &bull; x_max = {{ var.range.max_val }}</span>
@@ -55,21 +55,21 @@
 
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Formule mathématique :</h5>
-                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/60 text-center text-sm font-serif">
+                    <div class="bg-slate-50 p-3 rounded-md border border-slate-200/60 text-center text-sm font-serif">
                         $${{ var.range.formula_latex }}$$
                     </div>
                 </div>
 
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Application aux données réelles :</h5>
-                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/60 text-xs font-mono text-slate-800 text-center">
+                    <div class="bg-slate-50 p-3 rounded-md border border-slate-200/60 text-xs font-mono text-slate-800 text-center">
                         $${{ var.range.formula_applied }}$$
                     </div>
                 </div>
 
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Étapes de calcul :</h5>
-                    <ul class="space-y-1.5 text-xs text-slate-600 bg-slate-50/50 p-3 rounded-xl border border-slate-100">
+                    <ul class="space-y-1.5 text-xs text-slate-600 bg-slate-50/50 p-3 rounded-md border border-slate-100">
                         {% for step in var.range.steps %}
                         <li class="flex items-start gap-1.5">
                             <span class="text-amber-500 font-bold">•</span>
@@ -79,7 +79,7 @@
                     </ul>
                 </div>
 
-                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/60 text-xs text-slate-600 leading-relaxed">
+                <div class="p-3 bg-slate-50 rounded-md border border-slate-200/60 text-xs text-slate-600 leading-relaxed">
                     <span class="font-bold text-slate-800 block mb-1">Interprétation :</span>
                     {{ var.range.explanation }}
                 </div>
@@ -87,26 +87,26 @@
         </div>
 
         <!-- 2. VARIANCE (POPULATION VS ÉCHANTILLON) -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between overflow-hidden">
+        <div class="bg-white rounded-lg border border-slate-200/80 shadow-xs flex flex-col justify-between overflow-hidden">
             <div class="p-6 space-y-4">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div>
                         <span class="text-xs font-semibold text-brand-600 uppercase tracking-wider">Dispersion 2</span>
                         <h4 class="text-base font-bold text-slate-900">{{ var.variance.name }}</h4>
                     </div>
-                    <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center font-bold text-sm">
+                    <div class="w-9 h-9 rounded-md bg-brand-50 text-brand-700 flex items-center justify-center font-bold text-sm">
                         $s^2$
                     </div>
                 </div>
 
                 <!-- Distinction Échantillon vs Population -->
                 <div class="grid grid-cols-2 gap-2">
-                    <div class="p-3 bg-brand-50/70 rounded-xl border border-brand-200 text-center">
+                    <div class="p-3 bg-brand-50/70 rounded-md border border-brand-200 text-center">
                         <span class="text-[11px] text-brand-800 font-bold block">Échantillon ($s^2$)</span>
                         <span class="text-2xl font-black text-brand-700 font-mono tracking-tight">{{ var.variance.val_sample_formatted }}</span>
                         <span class="text-[10px] text-brand-500 block">Diviseur (n - 1)</span>
                     </div>
-                    <div class="p-3 bg-slate-100/70 rounded-xl border border-slate-200 text-center">
+                    <div class="p-3 bg-slate-100/70 rounded-md border border-slate-200 text-center">
                         <span class="text-[11px] text-slate-700 font-bold block">Population ($\sigma^2$)</span>
                         <span class="text-2xl font-black text-slate-700 font-mono tracking-tight">{{ var.variance.val_pop_formatted }}</span>
                         <span class="text-[10px] text-slate-500 block">Diviseur N</span>
@@ -116,7 +116,7 @@
                 <!-- Formules Mathématiques -->
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Formules mathématiques :</h5>
-                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/60 text-[11px] font-serif space-y-1">
+                    <div class="bg-slate-50 p-2.5 rounded-md border border-slate-200/60 text-[11px] font-serif space-y-1">
                         <div>Échantillon : $${{ var.variance.formula_sample_latex }}$$</div>
                         <div>Population : $${{ var.variance.formula_pop_latex }}$$</div>
                     </div>
@@ -125,7 +125,7 @@
                 <!-- Application aux données réelles -->
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Application aux données :</h5>
-                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/60 text-xs font-mono text-slate-800 overflow-x-auto space-y-1">
+                    <div class="bg-slate-50 p-2.5 rounded-md border border-slate-200/60 text-xs font-mono text-slate-800 overflow-x-auto space-y-1">
                         <div>$${{ var.variance.formula_sample_applied }}$$</div>
                     </div>
                     <span class="text-[11px] text-slate-400 block mt-1">Somme des Carrés des Écarts : SCE = {{ var.variance.sum_sq_dev_formatted }}</span>
@@ -134,7 +134,7 @@
                 <!-- Étapes Détaillées du calcul -->
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Étapes de calcul :</h5>
-                    <ul class="space-y-1 text-xs text-slate-600 bg-slate-50/50 p-3 rounded-xl border border-slate-100">
+                    <ul class="space-y-1 text-xs text-slate-600 bg-slate-50/50 p-3 rounded-md border border-slate-100">
                         {% for step in var.variance.steps %}
                         <li class="flex items-start gap-1.5">
                             <span class="text-brand-500 font-bold">•</span>
@@ -144,7 +144,7 @@
                     </ul>
                 </div>
 
-                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/60 text-xs text-slate-600 leading-relaxed">
+                <div class="p-3 bg-slate-50 rounded-md border border-slate-200/60 text-xs text-slate-600 leading-relaxed">
                     <span class="font-bold text-slate-800 block mb-1">Correction de Bessel (n-1) :</span>
                     {{ var.variance.explanation }}
                 </div>
@@ -152,26 +152,26 @@
         </div>
 
         <!-- 3. ÉCART-TYPE -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between overflow-hidden">
+        <div class="bg-white rounded-lg border border-slate-200/80 shadow-xs flex flex-col justify-between overflow-hidden">
             <div class="p-6 space-y-4">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div>
                         <span class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Dispersion 3</span>
                         <h4 class="text-base font-bold text-slate-900">{{ var.std_dev.name }}</h4>
                     </div>
-                    <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-sm">
+                    <div class="w-9 h-9 rounded-md bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-sm">
                         $s$
                     </div>
                 </div>
 
                 <!-- Distinction Échantillon vs Population -->
                 <div class="grid grid-cols-2 gap-2">
-                    <div class="p-3 bg-emerald-50/70 rounded-xl border border-emerald-200 text-center">
+                    <div class="p-3 bg-emerald-50/70 rounded-md border border-emerald-200 text-center">
                         <span class="text-[11px] text-emerald-800 font-bold block">Échantillon ($s$)</span>
                         <span class="text-2xl font-black text-emerald-700 font-mono tracking-tight">{{ var.std_dev.val_sample_formatted }}</span>
                         <span class="text-[10px] text-emerald-600 block">Même unité que x_i</span>
                     </div>
-                    <div class="p-3 bg-slate-100/70 rounded-xl border border-slate-200 text-center">
+                    <div class="p-3 bg-slate-100/70 rounded-md border border-slate-200 text-center">
                         <span class="text-[11px] text-slate-700 font-bold block">Population ($\sigma$)</span>
                         <span class="text-2xl font-black text-slate-700 font-mono tracking-tight">{{ var.std_dev.val_pop_formatted }}</span>
                         <span class="text-[10px] text-slate-500 block">$\sqrt{\sigma^2}$</span>
@@ -180,7 +180,7 @@
 
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Formules mathématiques :</h5>
-                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/60 text-[11px] font-serif space-y-1">
+                    <div class="bg-slate-50 p-2.5 rounded-md border border-slate-200/60 text-[11px] font-serif space-y-1">
                         <div>Échantillon : $${{ var.std_dev.formula_sample_latex }}$$</div>
                         <div>Population : $${{ var.std_dev.formula_pop_latex }}$$</div>
                     </div>
@@ -188,14 +188,14 @@
 
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Application aux données :</h5>
-                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/60 text-xs font-mono text-slate-800 text-center">
+                    <div class="bg-slate-50 p-2.5 rounded-md border border-slate-200/60 text-xs font-mono text-slate-800 text-center">
                         $${{ var.std_dev.formula_sample_applied }}$$
                     </div>
                 </div>
 
                 <div>
                     <h5 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Étapes de calcul :</h5>
-                    <ul class="space-y-1 text-xs text-slate-600 bg-slate-50/50 p-3 rounded-xl border border-slate-100">
+                    <ul class="space-y-1 text-xs text-slate-600 bg-slate-50/50 p-3 rounded-md border border-slate-100">
                         {% for step in var.std_dev.steps %}
                         <li class="flex items-start gap-1.5">
                             <span class="text-emerald-500 font-bold">•</span>
@@ -205,7 +205,7 @@
                     </ul>
                 </div>
 
-                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/60 text-xs text-slate-600 leading-relaxed">
+                <div class="p-3 bg-slate-50 rounded-md border border-slate-200/60 text-xs text-slate-600 leading-relaxed">
                     <span class="font-bold text-slate-800 block mb-1">Importance de l'écart-type :</span>
                     {{ var.std_dev.explanation }}
                 </div>
@@ -220,9 +220,9 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
         <!-- Tableau détaillé des écarts -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+        <div class="bg-white rounded-lg p-6 border border-slate-200/80 shadow-xs">
             <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Tableau des Écarts $(x_i - \bar{x})$</h4>
-            <div class="border border-slate-200 rounded-xl overflow-hidden text-xs max-h-60 overflow-y-auto">
+            <div class="border border-slate-200 rounded-md overflow-hidden text-xs max-h-60 overflow-y-auto">
                 <table class="w-full text-left font-mono">
                     <thead class="bg-slate-100 text-slate-600 text-[11px]">
                         <tr>
@@ -269,9 +269,9 @@
         <!-- 2 Graphiques Matplotlib : Dispersion + Boxplot -->
         <div class="lg:col-span-2 space-y-6">
             <!-- Graphique Dispersion -->
-            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+            <div class="bg-white rounded-lg p-6 border border-slate-200/80 shadow-xs">
                 <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Graphique 1 : Écarts et Bandes d'Écart-Type (±1σ, ±2σ)</h4>
-                <div class="bg-slate-50 rounded-xl p-2 flex items-center justify-center border border-slate-100">
+                <div class="bg-slate-50 rounded-md p-2 flex items-center justify-center border border-slate-100">
                     {% if chart_var %}
                     <img src="{{ chart_var }}" alt="Graphique des écarts à la moyenne" class="max-w-full h-auto rounded-lg">
                     {% endif %}
@@ -279,9 +279,9 @@
             </div>
 
             <!-- Graphique Boxplot -->
-            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+            <div class="bg-white rounded-lg p-6 border border-slate-200/80 shadow-xs">
                 <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Graphique 2 : Boîte à Moustaches (Boxplot) & Quartiles</h4>
-                <div class="bg-slate-50 rounded-xl p-2 flex items-center justify-center border border-slate-100">
+                <div class="bg-slate-50 rounded-md p-2 flex items-center justify-center border border-slate-100">
                     {% if chart_box %}
                     <img src="{{ chart_box }}" alt="Boxplot" class="max-w-full h-auto rounded-lg">
                     {% endif %}

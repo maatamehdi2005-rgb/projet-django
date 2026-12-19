@@ -14,6 +14,7 @@ urlpatterns = [
     path('probabilite-discrete/', views.discrete_probability_view, name='discrete'),
     path('probabilite-conditionnelle/', views.conditional_probability_view, name='conditional'),
     path('lois-de-probabilite/', views.distributions_view, name='distributions'),
+    path('historique/', views.history_view, name='history'),
 
     # Data Actions & APIs
     path('api/data/manual/', views.api_update_manual_data, name='api_manual'),

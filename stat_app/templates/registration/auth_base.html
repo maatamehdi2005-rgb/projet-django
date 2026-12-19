@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} - StatLab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        form p { margin-bottom: .9rem; }
+        form label { display: block; font-size: .8rem; font-weight: 600; color: #334155; margin-bottom: .25rem; }
+        form input { width: 100%; border: 1px solid #cbd5e1; border-radius: .375rem; padding: .45rem .6rem; font-size: .875rem; }
+        form input:focus { outline: none; border-color: #4f46e5; }
+        .helptext, form ul { display: block; font-size: .72rem; color: #64748b; margin-top: .25rem; }
+        .errorlist { color: #be123c; font-size: .75rem; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-sm">
+        <p class="text-sm font-semibold text-slate-900 mb-1">StatLab</p>
+        <h1 class="text-xl font-bold text-slate-900 mb-5">{% block heading %}{% endblock %}</h1>
+        <div class="bg-white border border-slate-200 rounded-md p-6">
+            {% block body %}
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-md">{% block button %}Valider{% endblock %}</button>
+            </form>
+            {% endblock %}
+        </div>
+        <p class="text-xs text-slate-500 mt-4">{% block links %}{% endblock %}</p>
+    </div>
+</body>
+</html>

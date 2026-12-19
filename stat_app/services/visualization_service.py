@@ -23,7 +23,6 @@ CHART_METADATA = {
     'histogram': {
         'id': 'histogram',
         'title': 'Histogramme',
-        'icon': '📊',
         'subtitle': 'Visualiser la distribution des valeurs en classes d\'intervalles',
         'desc': 'Représente la répartition des observations groupées en intervalles réguliers (bins). Permet d\'analyser la symétrie, l\'étalement et la concentration.',
         'min_obs': 2,
@@ -31,7 +30,6 @@ CHART_METADATA = {
     'boxplot': {
         'id': 'boxplot',
         'title': 'Boxplot',
-        'icon': '📦',
         'subtitle': 'Visualiser la dispersion, la médiane et les valeurs extrêmes',
         'desc': 'Boîte à moustaches indiquant le minimum, Q1, la médiane, Q3, le maximum et les valeurs aberrantes (outliers) selon le critère de Tukey.',
         'min_obs': 4,
@@ -39,7 +37,6 @@ CHART_METADATA = {
     'scatter': {
         'id': 'scatter',
         'title': 'Scatter plot',
-        'icon': '🟣',
         'subtitle': 'Nuage de points : dispersion séquentielle et tendance',
         'desc': 'Représente chaque observation sous forme de point individuel (index vs valeur ou lag-plot t vs t+1) avec droite de régression et bandes d\'écart-type.',
         'min_obs': 2,
@@ -47,7 +44,6 @@ CHART_METADATA = {
     'line': {
         'id': 'line',
         'title': 'Courbe (Line Chart)',
-        'icon': '📉',
         'subtitle': 'Observer la trajectoire et l\'évolution des données',
         'desc': 'Relie les observations successives par une ligne continue. Idéal pour observer les variations séquentielles, les cycles et moyennes mobiles.',
         'min_obs': 2,
@@ -55,7 +51,6 @@ CHART_METADATA = {
     'bars': {
         'id': 'bars',
         'title': 'Diagramme en barres',
-        'icon': '📶',
         'subtitle': 'Représenter les effectifs et fréquences de chaque valeur',
         'desc': 'Affiche la fréquence absolue ou relative de chaque modalité distincte. Met en valeur le mode et permet le tri croissant ou décroissant (Pareto).',
         'min_obs': 1,
@@ -63,7 +58,6 @@ CHART_METADATA = {
     'kde': {
         'id': 'kde',
         'title': 'Graphique de densité (KDE)',
-        'icon': '🌊',
         'subtitle': 'Estimation continue de la fonction de densité de probabilité',
         'desc': 'Estime de manière lissée et continue la courbe de probabilité sous-jacente des données (KDE) avec possibilité de comparaison à la loi normale théorique.',
         'min_obs': 3,
@@ -71,7 +65,6 @@ CHART_METADATA = {
     'heatmap': {
         'id': 'heatmap',
         'title': 'Heatmap de corrélation',
-        'icon': '🔥',
         'subtitle': 'Matrice des coefficients de corrélation linéaire de Pearson',
         'desc': 'Visualise l\'intensité des dépendances linéaires (matrice d\'autocorrélation entre retards successifs ou entre variables importées).',
         'min_obs': 4,
@@ -662,7 +655,6 @@ def get_visualization(chart_id, data, options=None, multi_columns=None):
             'success': False,
             'chart_id': chart_id,
             'title': meta['title'],
-            'icon': meta['icon'],
             'meta': meta,
             'error': f"Données insuffisantes pour générer ce graphique : {len(data) if data else 0} observation(s) disponible(s), au moins {min_obs} requises."
         }
@@ -738,7 +730,6 @@ def get_visualization(chart_id, data, options=None, multi_columns=None):
             'success': True,
             'chart_id': chart_id,
             'title': meta['title'],
-            'icon': meta['icon'],
             'meta': meta,
             'b64_image': b64,
             'raw_bytes': raw,
@@ -751,7 +742,6 @@ def get_visualization(chart_id, data, options=None, multi_columns=None):
             'success': False,
             'chart_id': chart_id,
             'title': meta['title'],
-            'icon': meta['icon'],
             'meta': meta,
             'error': f"Erreur lors de la génération du graphique : {str(e)}"
         }

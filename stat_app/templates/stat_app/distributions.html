@@ -10,7 +10,7 @@
     <!-- ============================================================== -->
     <!-- 1. NAVIGATION DES LOIS DE PROBABILITÉ (2 GROUPES DU COURS)     -->
     <!-- ============================================================== -->
-    <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+    <div class="bg-white rounded-lg p-6 border border-slate-200/80 shadow-xs space-y-4">
         <!-- Groupe 1 : Lois Discrètes -->
         <div>
             <div class="flex items-center gap-2 mb-2">
@@ -21,22 +21,22 @@
             </div>
             <div class="flex flex-wrap gap-2">
                 <a href="?law=bernoulli&p=0.6"
-                   class="px-3.5 py-2 rounded-xl text-xs font-medium transition flex items-center gap-2 {% if current_law_id == 'bernoulli' %}bg-brand-600 text-white font-bold shadow-xs{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
+                   class="px-3.5 py-2 rounded-md text-xs font-medium transition flex items-center gap-2 {% if current_law_id == 'bernoulli' %}bg-brand-600 text-white font-bold shadow-xs{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
                     <span>Loi de Bernoulli</span>
                     <span class="text-[11px] opacity-80">$\mathcal{B}(p)$</span>
                 </a>
                 <a href="?law=binomial&n=10&p=0.5&k=5"
-                   class="px-3.5 py-2 rounded-xl text-xs font-medium transition flex items-center gap-2 {% if current_law_id == 'binomial' %}bg-brand-600 text-white font-bold shadow-xs{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
+                   class="px-3.5 py-2 rounded-md text-xs font-medium transition flex items-center gap-2 {% if current_law_id == 'binomial' %}bg-brand-600 text-white font-bold shadow-xs{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
                     <span>Loi Binomiale</span>
                     <span class="text-[11px] opacity-80">$\mathcal{B}(n, p)$</span>
                 </a>
                 <a href="?law=uniform_discrete&a=1&b=6&k=3"
-                   class="px-3.5 py-2 rounded-xl text-xs font-medium transition flex items-center gap-2 {% if current_law_id == 'uniform_discrete' %}bg-brand-600 text-white font-bold shadow-xs{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
+                   class="px-3.5 py-2 rounded-md text-xs font-medium transition flex items-center gap-2 {% if current_law_id == 'uniform_discrete' %}bg-brand-600 text-white font-bold shadow-xs{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
                     <span>Loi Uniforme discrète</span>
                     <span class="text-[11px] opacity-80">$\mathcal{U}\{a, b\}$</span>
                 </a>
                 <a href="?law=poisson&lambda=4.0&k=3"
-                   class="px-3.5 py-2 rounded-xl text-xs font-medium transition flex items-center gap-2 {% if current_law_id == 'poisson' %}bg-brand-600 text-white font-bold shadow-xs{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
+                   class="px-3.5 py-2 rounded-md text-xs font-medium transition flex items-center gap-2 {% if current_law_id == 'poisson' %}bg-brand-600 text-white font-bold shadow-xs{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
                     <span>Loi de Poisson</span>
                     <span class="text-[11px] opacity-80">$\mathcal{P}(\lambda)$</span>
                 </a>
@@ -53,22 +53,22 @@
             </div>
             <div class="flex flex-wrap gap-2">
                 <a href="?law=uniform_continuous&a=0&b=10&x1=2&x2=6"
-                   class="px-3.5 py-2 rounded-xl text-xs font-medium transition flex items-center gap-2 {% if current_law_id == 'uniform_continuous' %}bg-emerald-600 text-white font-bold shadow-xs{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
+                   class="px-3.5 py-2 rounded-md text-xs font-medium transition flex items-center gap-2 {% if current_law_id == 'uniform_continuous' %}bg-emerald-600 text-white font-bold shadow-xs{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
                     <span>Loi Uniforme continue</span>
                     <span class="text-[11px] opacity-80">$\mathcal{U}[a, b]$</span>
                 </a>
                 <a href="?law=exponential&lambda=0.5&x=2.0"
-                   class="px-3.5 py-2 rounded-xl text-xs font-medium transition flex items-center gap-2 {% if current_law_id == 'exponential' %}bg-emerald-600 text-white font-bold shadow-xs{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
+                   class="px-3.5 py-2 rounded-md text-xs font-medium transition flex items-center gap-2 {% if current_law_id == 'exponential' %}bg-emerald-600 text-white font-bold shadow-xs{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
                     <span>Loi Exponentielle</span>
                     <span class="text-[11px] opacity-80">$\mathcal{E}(\lambda)$</span>
                 </a>
                 <a href="?law=normal&mu=100&sigma=15&x=115&range_x1=85&range_x2=115"
-                   class="px-3.5 py-2 rounded-xl text-xs font-medium transition flex items-center gap-2 {% if current_law_id == 'normal' %}bg-emerald-600 text-white font-bold shadow-xs{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
+                   class="px-3.5 py-2 rounded-md text-xs font-medium transition flex items-center gap-2 {% if current_law_id == 'normal' %}bg-emerald-600 text-white font-bold shadow-xs{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
                     <span>Loi Normale (Gauss)</span>
                     <span class="text-[11px] opacity-80">$\mathcal{N}(\mu, \sigma^2)$</span>
                 </a>
                 <a href="?law=standard_normal&z=1.96"
-                   class="px-3.5 py-2 rounded-xl text-xs font-medium transition flex items-center gap-2 {% if current_law_id == 'standard_normal' %}bg-emerald-600 text-white font-bold shadow-xs{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
+                   class="px-3.5 py-2 rounded-md text-xs font-medium transition flex items-center gap-2 {% if current_law_id == 'standard_normal' %}bg-emerald-600 text-white font-bold shadow-xs{% else %}bg-slate-100 text-slate-700 hover:bg-slate-200{% endif %}">
                     <span>Normale centrée réduite (Z-score)</span>
                     <span class="text-[11px] opacity-80">$\mathcal{N}(0, 1)$</span>
                 </a>
@@ -79,7 +79,7 @@
     <!-- ============================================================== -->
     <!-- 2. FORMULAIRE INTERACTIF DES PARAMÈTRES                        -->
     <!-- ============================================================== -->
-    <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+    <div class="bg-white rounded-lg p-6 border border-slate-200/80 shadow-xs">
         <form method="GET" action="{% url 'stat_app:distributions' %}" class="space-y-4">
             <input type="hidden" name="law" value="{{ current_law_id }}">
 
@@ -88,8 +88,7 @@
                     <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Paramétrage interactif pour :</span>
                     <span class="text-sm font-bold text-slate-900">{{ law.name }} (${{ law.symbol }}$)</span>
                 </div>
-                <button type="submit" class="px-4 py-1.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <button type="submit" class="px-4 py-1.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs rounded-md shadow-xs transition flex items-center gap-1.5">
                     Recalculer & Mettre à jour le graphique
                 </button>
             </div>
@@ -210,7 +209,7 @@
         <!-- Colonne Gauche : Définition, Formule, Espérance, Variance -->
         <div class="space-y-6">
             <!-- Définition & Formule -->
-            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+            <div class="bg-white rounded-lg p-6 border border-slate-200/80 shadow-xs space-y-4">
                 <div>
                     <span class="text-xs font-semibold text-brand-600 uppercase tracking-wider">1. Définition du cours</span>
                     <h4 class="text-sm font-bold text-slate-900 mt-0.5">{{ law.name }}</h4>
@@ -219,7 +218,7 @@
 
                 <div class="pt-3 border-t border-slate-100">
                     <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider block mb-1">2. Formule mathématique :</span>
-                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/60 text-center text-xs font-serif overflow-x-auto">
+                    <div class="bg-slate-50 p-2.5 rounded-md border border-slate-200/60 text-center text-xs font-serif overflow-x-auto">
                         {% if law.formula_latex %}$${{ law.formula_latex }}$${% endif %}
                         {% if law.density_latex %}$${{ law.density_latex }}$${% endif %}
                     </div>
@@ -227,20 +226,20 @@
 
                 <div class="pt-3 border-t border-slate-100">
                     <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider block mb-1">4. Cas d'utilisation typique :</span>
-                    <p class="text-xs text-slate-600 bg-brand-50/50 p-2.5 rounded-xl border border-brand-100 leading-relaxed">
+                    <p class="text-xs text-slate-600 bg-brand-50/50 p-2.5 rounded-md border border-brand-100 leading-relaxed">
                         {{ law.use_case }}
                     </p>
                 </div>
             </div>
 
             <!-- Paramètres Statistiques Clés (E, V, Sigma) -->
-            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+            <div class="bg-white rounded-lg p-6 border border-slate-200/80 shadow-xs space-y-4">
                 <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider pb-2 border-b border-slate-100">
                     Indicateurs Théoriques
                 </h4>
 
                 <!-- Espérance E(X) -->
-                <div class="p-3 bg-brand-50/60 rounded-xl border border-brand-100 flex items-center justify-between">
+                <div class="p-3 bg-brand-50/60 rounded-md border border-brand-100 flex items-center justify-between">
                     <div>
                         <span class="text-xs font-semibold text-brand-800">Espérance mathématique :</span>
                         <div class="text-xs text-slate-600 font-serif">${{ law.expectation.latex }}$</div>
@@ -249,7 +248,7 @@
                 </div>
 
                 <!-- Variance V(X) -->
-                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/70 flex items-center justify-between">
+                <div class="p-3 bg-slate-50 rounded-md border border-slate-200/70 flex items-center justify-between">
                     <div>
                         <span class="text-xs font-semibold text-slate-800">Variance :</span>
                         <div class="text-xs text-slate-600 font-serif">${{ law.variance.latex }}$</div>
@@ -258,7 +257,7 @@
                 </div>
 
                 <!-- Écart-type Sigma -->
-                <div class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-100 flex items-center justify-between">
+                <div class="p-3 bg-emerald-50/60 rounded-md border border-emerald-100 flex items-center justify-between">
                     <div>
                         <span class="text-xs font-semibold text-emerald-800">Écart-type ($\sigma$) :</span>
                         <div class="text-xs text-slate-600 font-serif">${{ law.std_dev.latex }}$</div>
@@ -272,10 +271,10 @@
         <div class="lg:col-span-2 space-y-6">
 
             <!-- Matplotlib Chart Card -->
-            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+            <div class="bg-white rounded-lg p-6 border border-slate-200/80 shadow-xs">
                 <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-1">Visualisation Graphique : Densité & Aire sous la courbe</h4>
                 <p class="text-xs text-slate-500 mb-3">La probabilité correspond exactement à la hauteur du bâton (discret) ou à l'aire ombrée sous la courbe (continu).</p>
-                <div class="bg-slate-50 rounded-xl p-2 flex items-center justify-center border border-slate-100">
+                <div class="bg-slate-50 rounded-md p-2 flex items-center justify-center border border-slate-100">
                     {% if chart_law %}
                     <img src="{{ chart_law }}" alt="Graphique de la loi de probabilité" class="max-w-full h-auto rounded-lg">
                     {% endif %}
@@ -283,7 +282,7 @@
             </div>
 
             <!-- Probabilités Calculées pour les paramètres -->
-            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+            <div class="bg-white rounded-lg p-6 border border-slate-200/80 shadow-xs space-y-4">
                 <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider pb-2 border-b border-slate-100">
                     Probabilités Calculées selon vos Paramètres
                 </h4>
@@ -291,7 +290,7 @@
                 {% if current_law_id == 'bernoulli' %}
                 <div class="grid grid-cols-2 gap-4">
                     {% for p in law.probabilities %}
-                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200/60 text-center">
+                    <div class="p-4 bg-slate-50 rounded-md border border-slate-200/60 text-center">
                         <span class="text-xs font-bold text-slate-700 block mb-1">{{ p.label }}</span>
                         <span class="text-2xl font-black font-mono text-brand-600">{{ p.percent }}</span>
                         <span class="text-xs text-slate-400 block mt-1 font-mono">P = {{ p.prob }}</span>
@@ -301,17 +300,17 @@
 
                 {% elif current_law_id == 'binomial' or current_law_id == 'poisson' %}
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-center">
+                    <div class="p-3 bg-amber-50 rounded-md border border-amber-200 text-center">
                         <span class="text-xs font-bold text-amber-800 block mb-1">Exactement k = {{ law.params.k }}</span>
                         <span class="text-xl font-black font-mono text-amber-700">{{ law.query.prob_exact_percent }}</span>
                         <span class="text-[11px] text-amber-600 block mt-1 font-mono">P(X = {{ law.params.k }}) = {{ law.query.prob_exact }}</span>
                     </div>
-                    <div class="p-3 bg-brand-50 rounded-xl border border-brand-200 text-center">
+                    <div class="p-3 bg-brand-50 rounded-md border border-brand-200 text-center">
                         <span class="text-xs font-bold text-brand-800 block mb-1">Au plus k (Cumulé ≤ {{ law.params.k }})</span>
                         <span class="text-xl font-black font-mono text-brand-700">{{ law.query.prob_leq_percent }}</span>
                         <span class="text-[11px] text-brand-600 block mt-1 font-mono">P(X ≤ {{ law.params.k }}) = {{ law.query.prob_leq }}</span>
                     </div>
-                    <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-center">
+                    <div class="p-3 bg-emerald-50 rounded-md border border-emerald-200 text-center">
                         <span class="text-xs font-bold text-emerald-800 block mb-1">Au moins k (Cumulé ≥ {{ law.params.k }})</span>
                         <span class="text-xl font-black font-mono text-emerald-700">{{ law.query.prob_geq_percent }}</span>
                         <span class="text-[11px] text-emerald-600 block mt-1 font-mono">P(X ≥ {{ law.params.k }}) = {{ law.query.prob_geq }}</span>
@@ -320,19 +319,19 @@
 
                 {% elif current_law_id == 'uniform_discrete' %}
                 <div class="grid grid-cols-2 gap-4">
-                    <div class="p-4 bg-brand-50 rounded-xl border border-brand-200 text-center">
+                    <div class="p-4 bg-brand-50 rounded-md border border-brand-200 text-center">
                         <span class="text-xs font-bold text-brand-800 block mb-1">Probabilité unitaire P(X = {{ law.params.k }})</span>
                         <span class="text-2xl font-black font-mono text-brand-700">{{ law.query.prob_exact_percent }}</span>
                         <span class="text-xs text-brand-500 block mt-1 font-mono">1 / {{ law.params.n }}</span>
                     </div>
-                    <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 text-center">
+                    <div class="p-4 bg-emerald-50 rounded-md border border-emerald-200 text-center">
                         <span class="text-xs font-bold text-emerald-800 block mb-1">Cumulé P(X ≤ {{ law.params.k }})</span>
                         <span class="text-2xl font-black font-mono text-emerald-700">{{ law.query.prob_leq_percent }}</span>
                     </div>
                 </div>
 
                 {% elif current_law_id == 'uniform_continuous' %}
-                <div class="p-4 bg-brand-50/70 rounded-xl border border-brand-200 text-center space-y-1">
+                <div class="p-4 bg-brand-50/70 rounded-md border border-brand-200 text-center space-y-1">
                     <span class="text-xs font-bold text-brand-800 block">Probabilité dans l'intervalle [{{ law.query.x1 }}, {{ law.query.x2 }}] :</span>
                     <span class="text-3xl font-black font-mono text-brand-700">{{ law.query.prob_range_percent }}</span>
                     <div class="text-xs font-mono text-slate-700 pt-1">$${{ law.query.calc }}$$</div>
@@ -340,12 +339,12 @@
 
                 {% elif current_law_id == 'exponential' %}
                 <div class="grid grid-cols-2 gap-4">
-                    <div class="p-4 bg-brand-50 rounded-xl border border-brand-200 text-center">
+                    <div class="p-4 bg-brand-50 rounded-md border border-brand-200 text-center">
                         <span class="text-xs font-bold text-brand-800 block mb-1">Avant t = {{ law.params.x }} : P(X ≤ {{ law.params.x }})</span>
                         <span class="text-2xl font-black font-mono text-brand-700">{{ law.query.prob_leq_percent }}</span>
                         <div class="text-[11px] font-mono text-slate-600 mt-1">$${{ law.query.prob_leq_calc }}$$</div>
                     </div>
-                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 text-center">
+                    <div class="p-4 bg-slate-50 rounded-md border border-slate-200 text-center">
                         <span class="text-xs font-bold text-slate-800 block mb-1">Après t = {{ law.params.x }} : P(X > {{ law.params.x }})</span>
                         <span class="text-2xl font-black font-mono text-slate-700">{{ law.query.prob_gt_percent }}</span>
                         <div class="text-[11px] font-mono text-slate-600 mt-1">$${{ law.query.prob_gt_calc }}$$</div>
@@ -354,17 +353,17 @@
 
                 {% elif current_law_id == 'normal' %}
                 <div class="space-y-3">
-                    <div class="p-4 bg-brand-50/70 rounded-xl border border-brand-200 text-center">
+                    <div class="p-4 bg-brand-50/70 rounded-md border border-brand-200 text-center">
                         <span class="text-xs font-bold text-brand-800 block mb-1">Probabilité entre {{ law.params.range_x1 }} et {{ law.params.range_x2 }} :</span>
                         <span class="text-3xl font-black font-mono text-brand-700">{{ law.query.prob_between_percent }}</span>
                         <span class="text-xs text-brand-600 block mt-1 font-mono">P({{ law.params.range_x1 }} ≤ X ≤ {{ law.params.range_x2 }}) = {{ law.query.prob_between }}</span>
                     </div>
                     <div class="grid grid-cols-2 gap-3 text-center">
-                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="p-3 bg-slate-50 rounded-md border border-slate-200">
                             <span class="text-xs text-slate-600 block">Queue gauche : P(X ≤ {{ law.params.x }})</span>
                             <span class="text-lg font-bold font-mono text-slate-800">{{ law.query.prob_leq_percent }}</span>
                         </div>
-                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <div class="p-3 bg-slate-50 rounded-md border border-slate-200">
                             <span class="text-xs text-slate-600 block">Score standardisé Z de x={{ law.params.x }}</span>
                             <span class="text-lg font-bold font-mono text-indigo-600">z = {{ law.query.z_score }}</span>
                         </div>
@@ -373,14 +372,14 @@
 
                 {% elif current_law_id == 'standard_normal' %}
                 <div class="space-y-4">
-                    <div class="p-4 bg-emerald-50/70 rounded-xl border border-emerald-200 text-center">
+                    <div class="p-4 bg-emerald-50/70 rounded-md border border-emerald-200 text-center">
                         <span class="text-xs font-bold text-emerald-800 block mb-1">Probabilité cumulée $\Phi(z) = P(Z \le {{ law.params.z }})$ :</span>
                         <span class="text-3xl font-black font-mono text-emerald-700">{{ law.query.prob_leq_percent }}</span>
                         <div class="text-xs font-mono text-emerald-900 mt-1">$${{ law.query.calc_latex }}$$</div>
                     </div>
 
                     <!-- Règle des 68-95-99.7% du cours de Pr. CHADI -->
-                    <div class="border border-slate-200 rounded-xl overflow-hidden text-xs">
+                    <div class="border border-slate-200 rounded-md overflow-hidden text-xs">
                         <div class="bg-slate-100 p-2.5 font-bold text-slate-700">
                             Règle des 68 - 95 - 99.7 % (Fondement du cours de Pr. CHADI) :
                         </div>
@@ -401,7 +400,7 @@
                 {% endif %}
 
                 <!-- Interprétation finale -->
-                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/60 text-xs text-slate-600 leading-relaxed">
+                <div class="p-3 bg-slate-50 rounded-md border border-slate-200/60 text-xs text-slate-600 leading-relaxed">
                     <span class="font-bold text-slate-800 block mb-1">11. Interprétation du résultat pour l'étudiant :</span>
                     {{ law.interpretation }}
                 </div>

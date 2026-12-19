@@ -6,7 +6,7 @@ L'application s'appuie directement sur le cours de référence : **Chapitre 1 �
 
 ---
 
-## 🚀 Fonctionnalités Principales
+## Fonctionnalités Principales
 
 ### 1. Gestion des Données en Temps Réel
 - **Saisie manuelle dynamique** : Accepte les nombres séparés par des virgules, espaces ou retours à la ligne, avec prise en charge automatique des formats de virgules ou points décimaux (`12,5` ou `12.5`).
@@ -26,7 +26,7 @@ L'application s'appuie directement sur le cours de référence : **Chapitre 1 �
 
 ---
 
-## 🧭 Organisation des Sections (Sidebar Fixe à Gauche)
+## Organisation des Sections (Sidebar Fixe à Gauche)
 
 L'application propose une navigation moderne et structurée dans sa barre latérale :
 
@@ -84,33 +84,33 @@ L'application propose une navigation moderne et structurée dans sa barre latér
 
 ---
 
-## 🛠️ Stack Technique
+## Stack Technique
 
 - **Backend** : Python 3.13, Django 6.1
-- **Stockage** : **Aucune base de données requise** (utilisation de sessions chiffrées en cookies signés `django.contrib.sessions.backends.signed_cookies`).
+- **Stockage** : SQLite (utilisateurs, jeux de données, historique).
 - **Calculs & Traitement** : NumPy, SciPy, Pandas, OpenPyXL
 - **Visualisations** : Matplotlib, Seaborn (génération côté serveur sans interface graphique `Agg`, encodage Base64 direct)
 - **Frontend** : HTML5, Tailwind CSS, Vanilla JavaScript, KaTeX pour les formules mathématiques $\LaTeX$.
 
 ---
 
-## 💻 Démarrage Rapide
+## Comptes, admin et tableau de bord
 
-1. Ouvrez un terminal dans le répertoire de l'application :
-```bash
-cd "C:\Users\visca\.gemini\antigravity\scratch\stat_prob_app"
-```
+- **Comptes** : inscription (`/comptes/inscription/`), connexion, déconnexion et mot de passe oublié avec `django.contrib.auth`. Toutes les pages ont `@login_required`.
+- **Données par utilisateur** : `Dataset` (jeu de données) → `Column` (colonnes de nombres), et `Analysis` (historique). Chaque requête passe par `request.user`.
+- **Admin** (`/admin/`) : `list_display`, filtres, recherche, colonnes en inline, action « Exporter la sélection en CSV », aperçu en lecture seule des 10 premières lignes.
+- **Tableau de bord admin** (`/admin/tableau-de-bord/`) : analyses par jour et outils les plus utilisés (`values()` + `annotate(Count())` = GROUP BY).
 
-2. Lancez le serveur de développement Django :
+## Démarrage
+
 ```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
 python manage.py runserver
 ```
 
-3. Ouvrez votre navigateur web à l'adresse :
-```
-http://127.0.0.1:8000/
-```
-
-4. Fichiers de test disponibles dans le dossier `samples/` :
-   - `samples/donnees_etudiants.csv`
-   - `samples/notes_controle_continu.xlsx`
+Puis ouvrir http://127.0.0.1:8000/. Tests : `python manage.py test`.
+Fichiers d'exemple : `samples/donnees_etudiants.csv`, `samples/notes_controle_continu.xlsx`.

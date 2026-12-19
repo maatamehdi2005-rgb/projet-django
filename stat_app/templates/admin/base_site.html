@@ -1,0 +1,109 @@
+{% extends "admin/base.html" %}
+{# Admin Django aux couleurs du site StatLab : on change seulement les variables CSS de l'admin. #}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | StatLab{% endblock %}
+
+{% block extrastyle %}
+<style>
+    /* Memes couleurs que le site (Tailwind : slate + indigo). Theme clair force. */
+    :root, html[data-theme="light"], html[data-theme="dark"] {
+        --primary: #4f46e5;
+        --secondary: #4f46e5;
+        --accent: #4f46e5;
+        --primary-fg: #ffffff;
+
+        --body-fg: #1e293b;
+        --body-bg: #ffffff;
+        --body-quiet-color: #64748b;
+        --body-medium-color: #334155;
+        --body-loud-color: #0f172a;
+
+        --header-color: #64748b;
+        --header-branding-color: #0f172a;
+        --header-bg: #ffffff;
+        --header-link-color: #334155;
+
+        --breadcrumbs-fg: #64748b;
+        --breadcrumbs-link-fg: #4f46e5;
+        --breadcrumbs-bg: #f8fafc;
+
+        --link-fg: #4f46e5;
+        --link-hover-color: #3730a3;
+        --link-selected-fg: #4338ca;
+
+        --hairline-color: #e2e8f0;
+        --border-color: #e2e8f0;
+
+        --darkened-bg: #f8fafc;
+        --selected-bg: #eef2ff;
+        --selected-row: #eef2ff;
+
+        --button-fg: #ffffff;
+        --button-bg: #4f46e5;
+        --button-hover-bg: #4338ca;
+        --default-button-bg: #4f46e5;
+        --default-button-hover-bg: #4338ca;
+        --close-button-bg: #64748b;
+        --close-button-hover-bg: #334155;
+        --delete-button-bg: #be123c;
+        --delete-button-hover-bg: #9f1239;
+        --object-tools-bg: #64748b;
+        --object-tools-hover-bg: #334155;
+
+        --message-success-bg: #ecfdf5;
+        --message-info-bg: #eef2ff;
+        --message-warning-bg: #fffbeb;
+        --message-error-bg: #fff1f2;
+
+        --font-family-primary: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+        color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root { --body-bg: #ffffff; --body-fg: #1e293b; }
+    }
+    .theme-toggle { display: none; }
+
+    body { background: #f8fafc; }
+
+    /* En-tete blanc comme la barre du site */
+    #header { border-bottom: 1px solid #e2e8f0; padding: 14px 32px; }
+    #site-name a { font-weight: 700; font-size: 1rem; }
+    #site-name small { display: block; font-size: .7rem; color: #4f46e5; font-weight: 500; }
+    #user-tools { font-size: .75rem; letter-spacing: 0; text-transform: none; }
+    div.breadcrumbs { border-bottom: 1px solid #e2e8f0; padding: 10px 32px; }
+
+    /* Titres de blocs : gris clair, petites majuscules (comme les sections du site) */
+    .module h2, .module caption, .inline-group h2 {
+        background: #f8fafc; color: #64748b; border-bottom: 1px solid #e2e8f0;
+        font-size: .7rem; font-weight: 700; letter-spacing: .05em;
+    }
+    .module h2 a, .module caption a { color: #334155; }
+    .module, .inline-group, #changelist .changelist-form-container, fieldset.module {
+        background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden;
+    }
+    #content { padding: 24px 32px; }
+    #content h1 { font-weight: 700; color: #0f172a; }
+
+    /* Barre laterale de l'admin */
+    #nav-sidebar { background: #ffffff; border-right: 1px solid #e2e8f0; }
+    #nav-sidebar .current-app .section:link, #nav-sidebar .current-app .section:visited { color: #4f46e5; }
+    #nav-sidebar .current-model { background: #eef2ff; }
+
+    /* Boutons et champs */
+    a.button { text-decoration: none; display: inline-block; padding: 8px 14px; }
+    .button, input[type=submit], input[type=button], .submit-row input, a.button { border-radius: 6px; }
+    input[type=text], input[type=password], input[type=email], input[type=search],
+    input[type=number], textarea, select, .vTextField { border-radius: 6px; border-color: #cbd5e1; }
+    #changelist-filter { border-left: 1px solid #e2e8f0; }
+    #changelist-filter h2 { background: #f8fafc; color: #64748b; }
+    thead th, tfoot td { background: #f8fafc; color: #64748b; }
+</style>
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+    <a href="{% url 'admin:index' %}">StatLab<small>Administration</small></a>
+</div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "registration/auth_base.html" %}
+{% block title %}Connexion{% endblock %}{% block heading %}Connexion{% endblock %}
+{% block button %}Se connecter{% endblock %}
+{% block links %}<a class="underline" href="{% url 'signup' %}">Creer un compte</a> &middot; <a class="underline" href="{% url 'password_reset' %}">Mot de passe oublie ?</a>{% endblock %}

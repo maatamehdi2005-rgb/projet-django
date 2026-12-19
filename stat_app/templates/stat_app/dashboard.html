@@ -13,7 +13,7 @@
     {% if dataset_count > 0 and ct and var %}
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
         <!-- Effectif n -->
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between hover:border-brand-300 transition">
+        <div class="bg-white rounded-lg p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between hover:border-brand-300 transition">
             <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Effectif total (n)</span>
             <div class="mt-2 flex items-baseline justify-between">
                 <span class="text-2xl font-black text-slate-900 font-mono">{{ dataset_count }}</span>
@@ -23,7 +23,7 @@
         </div>
 
         <!-- Moyenne x̄ -->
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between hover:border-brand-300 transition">
+        <div class="bg-white rounded-lg p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between hover:border-brand-300 transition">
             <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Moyenne ($\bar{x}$)</span>
             <div class="mt-2 flex items-baseline justify-between">
                 <span class="text-2xl font-black text-brand-600 font-mono">{{ ct.mean.value_formatted }}</span>
@@ -33,7 +33,7 @@
         </div>
 
         <!-- Médiane Me -->
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between hover:border-emerald-300 transition">
+        <div class="bg-white rounded-lg p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between hover:border-emerald-300 transition">
             <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Médiane ($Me$)</span>
             <div class="mt-2 flex items-baseline justify-between">
                 <span class="text-2xl font-black text-emerald-600 font-mono">{{ ct.median.value_formatted }}</span>
@@ -43,7 +43,7 @@
         </div>
 
         <!-- Écart-type s -->
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between hover:border-indigo-300 transition">
+        <div class="bg-white rounded-lg p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between hover:border-indigo-300 transition">
             <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Écart-type ($s$)</span>
             <div class="mt-2 flex items-baseline justify-between">
                 <span class="text-2xl font-black text-indigo-600 font-mono">{{ var.std_dev.val_sample_formatted }}</span>
@@ -53,7 +53,7 @@
         </div>
 
         <!-- Étendue E -->
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between hover:border-amber-300 transition">
+        <div class="bg-white rounded-lg p-4 border border-slate-200/80 shadow-xs flex flex-col justify-between hover:border-amber-300 transition">
             <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Étendue ($E$)</span>
             <div class="mt-2 flex items-baseline justify-between">
                 <span class="text-2xl font-black text-amber-600 font-mono">{{ var.range.value_formatted }}</span>
@@ -63,9 +63,8 @@
         </div>
     </div>
     {% else %}
-    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-amber-800 text-sm flex items-center justify-between">
+    <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 text-amber-800 text-sm flex items-center justify-between">
         <div class="flex items-center gap-2">
-            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
             <span>Aucune donnée active actuellement. Veuillez saisir des nombres ou charger un jeu d'exemple ci-dessous.</span>
         </div>
         <button onclick="loadPreset('cours')" class="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-semibold transition">
@@ -80,7 +79,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
         <!-- CARD A : Saisie manuelle & Modification en direct -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+        <div class="bg-white rounded-lg p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between">
             <div>
                 <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
@@ -91,12 +90,11 @@
                 </div>
 
                 <div class="space-y-3">
-                    <textarea id="pageManualText" rows="3" class="w-full text-xs font-mono p-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"
+                    <textarea id="pageManualText" rows="3" class="w-full text-xs font-mono p-3 border border-slate-200 rounded-md focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"
                               placeholder="12, 15, 18, 20, 15, 25, 30, 15, 40">{% for v in dataset %}{{ v|floatformat:2 }}{% if not forloop.last %}, {% endif %}{% endfor %}</textarea>
 
                     <div class="flex items-center justify-between">
-                        <button onclick="submitPageManualData()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl shadow-xs transition flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        <button onclick="submitPageManualData()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-md shadow-xs transition flex items-center gap-1.5">
                             Mettre à jour la série
                         </button>
                         <button onclick="clearDataset()" class="text-xs text-rose-600 hover:text-rose-800 font-medium">
@@ -124,13 +122,11 @@
                     <!-- Add individual value inline -->
                     <div class="flex items-center gap-1">
                         <input type="text" id="addSingleInput" placeholder="Nouv. valeur" class="w-24 text-xs px-2 py-1 border border-slate-200 rounded-lg outline-none font-mono">
-                        <button onclick="addSingleValue()" class="p-1 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition" title="Ajouter">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                        </button>
+                        <button onclick="addSingleValue()" class="px-2 py-1 text-xs bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition" title="Ajouter">Ajouter</button>
                     </div>
                 </div>
 
-                <div class="max-h-36 overflow-y-auto p-2 bg-slate-50/70 rounded-xl border border-slate-200/60 flex flex-wrap gap-1.5">
+                <div class="max-h-36 overflow-y-auto p-2 bg-slate-50/70 rounded-md border border-slate-200/60 flex flex-wrap gap-1.5">
                     {% for val in dataset %}
                     <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-mono text-slate-800 shadow-2xs group">
                         <span>{{ val|floatformat:2 }}</span>
@@ -146,7 +142,7 @@
         </div>
 
         <!-- CARD B : Importation Fichier Excel / CSV -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between">
+        <div class="bg-white rounded-lg p-6 border border-slate-200/80 shadow-xs flex flex-col justify-between">
             <div>
                 <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
@@ -157,21 +153,18 @@
                 </div>
 
                 <!-- Dropzone -->
-                <div class="border-2 border-dashed border-slate-200 rounded-xl p-5 text-center hover:border-emerald-400 transition bg-slate-50/50">
-                    <svg class="w-9 h-9 text-slate-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
+                <div class="border-2 border-dashed border-slate-200 rounded-md p-5 text-center hover:border-emerald-400 transition bg-slate-50/50">
                     <p class="text-xs text-slate-700 font-semibold mb-0.5">Glissez un fichier ou sélectionnez-le</p>
                     <p class="text-[11px] text-slate-400 mb-2">Lecture automatique des colonnes numériques</p>
                     <input type="file" id="pageExcelFileInput" accept=".xlsx,.xls,.csv" onchange="handlePageExcelSelect(this)" class="hidden">
-                    <button onclick="document.getElementById('pageExcelFileInput').click()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-xs transition">
+                    <button onclick="document.getElementById('pageExcelFileInput').click()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-md shadow-xs transition">
                         Choisir un fichier
                     </button>
                 </div>
 
                 <!-- Preview Area on Page -->
                 <div id="pageExcelPreview" class="hidden mt-3 space-y-3">
-                    <div class="p-3 bg-emerald-50/70 rounded-xl border border-emerald-100 flex items-center justify-between text-xs">
+                    <div class="p-3 bg-emerald-50/70 rounded-md border border-emerald-100 flex items-center justify-between text-xs">
                         <div>
                             <span id="pageExcelFileName" class="font-bold text-slate-800">fichier.xlsx</span>
                             <span id="pageExcelRowCount" class="text-slate-500 ml-1"></span>
@@ -182,7 +175,7 @@
                         </div>
                     </div>
 
-                    <button onclick="confirmPageExcelImport()" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-xs transition">
+                    <button onclick="confirmPageExcelImport()" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-md shadow-xs transition">
                         Valider et Charger cette colonne dans l'application
                     </button>
                 </div>
@@ -192,7 +185,6 @@
             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                 <span>Exporter la série actuelle avec tous les calculs :</span>
                 <a href="{% url 'stat_app:export_excel' %}" class="inline-flex items-center gap-1 text-emerald-700 font-semibold hover:underline">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                     Télécharger (.xlsx)
                 </a>
             </div>
@@ -205,7 +197,7 @@
     {% if chart_ct and chart_box %}
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Graphique 1 : Tendances Centrales -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+        <div class="bg-white rounded-lg p-6 border border-slate-200/80 shadow-xs">
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h3 class="font-bold text-slate-900 text-sm">Visualisation : Distribution & Tendances Centrales</h3>
@@ -213,13 +205,13 @@
                 </div>
                 <a href="{% url 'stat_app:central' %}" class="text-xs text-brand-600 hover:underline font-medium">Détails &rarr;</a>
             </div>
-            <div class="bg-slate-50 rounded-xl overflow-hidden flex items-center justify-center p-2 border border-slate-100">
+            <div class="bg-slate-50 rounded-md overflow-hidden flex items-center justify-center p-2 border border-slate-100">
                 <img src="{{ chart_ct }}" alt="Distribution et Tendances Centrales" class="max-w-full h-auto rounded-lg">
             </div>
         </div>
 
         <!-- Graphique 2 : Boîte à moustaches (Boxplot) -->
-        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
+        <div class="bg-white rounded-lg p-6 border border-slate-200/80 shadow-xs">
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h3 class="font-bold text-slate-900 text-sm">Visualisation : Boîte à Moustaches (Boxplot)</h3>
@@ -227,7 +219,7 @@
                 </div>
                 <a href="{% url 'stat_app:variability' %}" class="text-xs text-indigo-600 hover:underline font-medium">Détails &rarr;</a>
             </div>
-            <div class="bg-slate-50 rounded-xl overflow-hidden flex items-center justify-center p-2 border border-slate-100">
+            <div class="bg-slate-50 rounded-md overflow-hidden flex items-center justify-center p-2 border border-slate-100">
                 <img src="{{ chart_box }}" alt="Boxplot des données" class="max-w-full h-auto rounded-lg">
             </div>
         </div>
@@ -241,11 +233,8 @@
         <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4">Explorer les Modules Mathématiques & Graphiques</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <!-- Visualisation des données -->
-            <a href="{% url 'stat_app:visualizations' %}" class="bg-gradient-to-br from-white to-brand-50/40 p-5 rounded-2xl border-2 border-brand-200/90 shadow-xs hover:shadow-md hover:border-brand-500 transition group flex flex-col justify-between">
+            <a href="{% url 'stat_app:visualizations' %}" class="bg-white p-5 rounded-lg border-2 border-brand-200/90 shadow-xs hover:border-brand-500 transition group flex flex-col justify-between">
                 <div>
-                    <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center mb-3 group-hover:scale-105 transition shadow-xs">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" /></svg>
-                    </div>
                     <div class="flex items-center justify-between mb-1">
                         <h4 class="font-bold text-slate-900 text-sm group-hover:text-brand-600 transition">Visualisation des données</h4>
                         <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-100 text-brand-700">5 Graphiques</span>
@@ -256,9 +245,9 @@
             </a>
 
             <!-- Tendances centrales -->
-            <a href="{% url 'stat_app:central' %}" class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-brand-400 transition group flex flex-col justify-between">
+            <a href="{% url 'stat_app:central' %}" class="bg-white p-5 rounded-lg border border-slate-200/80 shadow-xs hover:border-brand-400 transition group flex flex-col justify-between">
                 <div>
-                    <div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                    <div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center mb-3 transition">
                         <span class="font-bold text-sm">2</span>
                     </div>
                     <h4 class="font-bold text-slate-900 text-sm mb-1 group-hover:text-brand-600 transition">Tendances centrales</h4>
@@ -268,9 +257,9 @@
             </a>
 
             <!-- Tendances de variabilité -->
-            <a href="{% url 'stat_app:variability' %}" class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-brand-400 transition group flex flex-col justify-between">
+            <a href="{% url 'stat_app:variability' %}" class="bg-white p-5 rounded-lg border border-slate-200/80 shadow-xs hover:border-brand-400 transition group flex flex-col justify-between">
                 <div>
-                    <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3 transition">
                         <span class="font-bold text-sm">3</span>
                     </div>
                     <h4 class="font-bold text-slate-900 text-sm mb-1 group-hover:text-brand-600 transition">Tendances de variabilité</h4>
@@ -280,9 +269,9 @@
             </a>
 
             <!-- Analyse combinatoire -->
-            <a href="{% url 'stat_app:combinatorics' %}" class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-brand-400 transition group flex flex-col justify-between">
+            <a href="{% url 'stat_app:combinatorics' %}" class="bg-white p-5 rounded-lg border border-slate-200/80 shadow-xs hover:border-brand-400 transition group flex flex-col justify-between">
                 <div>
-                    <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                    <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center mb-3 transition">
                         <span class="font-bold text-sm">4</span>
                     </div>
                     <h4 class="font-bold text-slate-900 text-sm mb-1 group-hover:text-brand-600 transition">Analyse combinatoire</h4>
@@ -292,9 +281,9 @@
             </a>
 
             <!-- Probabilité discrète -->
-            <a href="{% url 'stat_app:discrete' %}" class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-brand-400 transition group flex flex-col justify-between">
+            <a href="{% url 'stat_app:discrete' %}" class="bg-white p-5 rounded-lg border border-slate-200/80 shadow-xs hover:border-brand-400 transition group flex flex-col justify-between">
                 <div>
-                    <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3 transition">
                         <span class="font-bold text-sm">5</span>
                     </div>
                     <h4 class="font-bold text-slate-900 text-sm mb-1 group-hover:text-brand-600 transition">Probabilité discrète</h4>
@@ -304,9 +293,9 @@
             </a>
 
             <!-- Probabilité conditionnelle -->
-            <a href="{% url 'stat_app:conditional' %}" class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-brand-400 transition group flex flex-col justify-between">
+            <a href="{% url 'stat_app:conditional' %}" class="bg-white p-5 rounded-lg border border-slate-200/80 shadow-xs hover:border-brand-400 transition group flex flex-col justify-between">
                 <div>
-                    <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                    <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center mb-3 transition">
                         <span class="font-bold text-sm">6</span>
                     </div>
                     <h4 class="font-bold text-slate-900 text-sm mb-1 group-hover:text-brand-600 transition">Probabilité conditionnelle</h4>
@@ -316,9 +305,9 @@
             </a>
 
             <!-- Lois de probabilité -->
-            <a href="{% url 'stat_app:distributions' %}" class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md hover:border-brand-400 transition group flex flex-col justify-between">
+            <a href="{% url 'stat_app:distributions' %}" class="bg-white p-5 rounded-lg border border-slate-200/80 shadow-xs hover:border-brand-400 transition group flex flex-col justify-between">
                 <div>
-                    <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                    <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center mb-3 transition">
                         <span class="font-bold text-sm">7</span>
                     </div>
                     <h4 class="font-bold text-slate-900 text-sm mb-1 group-hover:text-brand-600 transition">Lois de probabilité</h4>
